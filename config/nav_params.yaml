@@ -1,0 +1,45 @@
+/**:
+  ros__parameters:
+    # ---- Topicos (AJUSTA si tu robot usa otros nombres, ver README) ----
+    scan_topic: /scan
+    odom_topic: /odom_raw
+    cmd_vel_topic: /cmd_vel
+
+    # ---- Velocidades ----
+    v_nom: 0.15          # m/s en tramo recto, pasillo despejado
+    v_curve: 0.10         # m/s al tomar curva/esquina (w alto)
+    v_slow: 0.08          # m/s al esquivar caja o en modo respaldo
+    v_recovery: -0.08     # m/s retroceso en maniobra de recuperacion
+
+    # ---- Control P+D de centrado ----
+    kp: 1.2
+    kd: 0.4
+    w_max: 0.8            # rad/s, saturacion de giro
+    w_curve_threshold: 0.35   # rad/s, arriba de esto se usa v_curve
+    w_avoid: 0.6           # rad/s al esquivar obstaculo
+
+    # ---- Evasion de obstaculos ----
+    d_safety: 0.28         # m, umbral frontal que activa evasion
+    d_side_max: 1.20        # m, saturacion de lecturas laterales
+    min_valid_range: 0.02    # m, descarta ruido muy cercano
+
+    # ---- Sectores angulares (grados, 0 = frente del robot) ----
+    front_half_angle_deg: 15.0
+    front_side_start_deg: 15.0
+    front_side_end_deg: 55.0
+    side_start_deg: 60.0
+    side_end_deg: 120.0
+    avoid_cone_deg: 70.0
+    avoid_gap_step_deg: 5.0
+
+    # ---- Frecuencia de control ----
+    control_period: 0.05    # s (20 Hz)
+
+    # ---- Respaldo por scan degradado ----
+    scan_invalid_ratio: 0.5   # si mas de esta fraccion del scan es invalida -> modo respaldo
+    scan_timeout: 0.5          # s sin /scan -> detener por seguridad
+
+    # ---- Deteccion de atasco (respaldo por odometria) ----
+    stuck_check_period: 1.5     # s entre chequeos
+    stuck_dist_threshold: 0.03   # m minimos esperados si se pidio avanzar
+    recovery_duration: 1.2        # s (mitad retrocede, mitad gira)
